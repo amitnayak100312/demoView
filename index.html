@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A TO Z E-COMMERCE | Strategic Business Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            transition: background-color 0.3s ease;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .active-tab {
+            background-color: #0f172a;
+            color: white;
+        }
+        .inactive-tab {
+            background-color: white;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .admin-sidebar-item.active {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: #60a5fa;
+            border-left: 4px solid #2563eb;
+        }
+
+        .modal-overlay {
+            background-color: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Sparkle Animation for AI Buttons */
+        @keyframes sparkle {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .sparkle-btn:hover {
+            animation: sparkle 1s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased" id="body-root">
+
+    <!-- Navigation Bar (Sticky) -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200" id="main-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl text-slate-800">📦</span>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">A TO Z <span class="text-blue-700">E-COMMERCE</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600" id="nav-links">
+                    <a href="#impact" class="hover:text-blue-700 transition">Impact</a>
+                    <a href="#analysis" class="hover:text-blue-700 transition">Analytics</a>
+                    <a href="#services" class="hover:text-blue-700 transition">Services</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="admin-toggle" onclick="toggleAdminMode()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold hover:bg-slate-50 transition">
+                        <span id="admin-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        Admin Panel
+                    </button>
+                    <button onclick="scrollToContact()" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                        Consult Expert
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN PUBLIC VIEW -->
+    <main id="public-view">
+        <header class="relative bg-white overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-10 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-6">
+                    <span class="text-lg">✓</span> Certified Marketplace Experts
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                    Start, Manage & Scale Your <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600">Online Business</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-500 mb-10">
+                    Helping individuals, manufacturers, and brands build policy-safe businesses on Amazon, Flipkart, & Meesho.
+                </p>
+                
+                <!-- AI Strategy Tool Feature -->
+                <div class="max-w-xl mx-auto bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-10">
+                    <h3 class="font-bold text-slate-800 mb-4">✨ Get Your AI Marketplace Strategy (AI Se Strategy Lein)</h3>
+                    <div class="flex gap-2">
+                        <input type="text" id="ai-category" class="flex-1 bg-white border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Home Decor, Fashion, Electronics">
+                        <button onclick="generateAiStrategy()" id="ai-strategy-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg text-sm font-bold transition sparkle-btn">Generate ✨</button>
+                    </div>
+                    <div id="ai-strategy-result" class="mt-4 text-left text-sm text-slate-600 hidden bg-white p-4 rounded-lg border border-slate-200 animate-fade-in">
+                        <!-- AI content will appear here -->
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button onclick="scrollToContact()" class="px-8 py-3 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition shadow-lg transform hover:-translate-y-0.5">
+                        Get Free Consultation
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Section (Impact) -->
+        <section id="impact" class="py-12 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-slate-700/50">
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-blue-400 mb-2 counter" id="stat-sellers" data-target="2000">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wide">Seller Accounts</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-blue-400 mb-2 counter" id="stat-managed" data-target="1000">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wide">Managed Accounts</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-blue-400 mb-2 counter" id="stat-monthly" data-target="40">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wide">Monthly Onboarding</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-blue-400 mb-2">PAN</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wide">India Presence</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics & Achievements Section -->
+        <section id="analysis" class="py-16 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 text-center">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Marketplace Success Analytics</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="chart-container"><canvas id="growthChart"></canvas></div>
+                    </div>
+                    <div id="achievement-list" class="grid grid-cols-1 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Explorer -->
+        <section id="services" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">Our Core Expertise</h2>
+                    <div class="flex justify-center gap-2 mt-6">
+                        <button onclick="filterServices('all')" id="btn-all" class="active-tab px-6 py-2 rounded-full font-medium text-sm transition">All</button>
+                        <button onclick="filterServices('growth')" id="btn-growth" class="inactive-tab px-6 py-2 rounded-full font-medium text-sm transition">Growth</button>
+                        <button onclick="filterServices('ops')" id="btn-ops" class="inactive-tab px-6 py-2 rounded-full font-medium text-sm transition">Operations</button>
+                    </div>
+                </div>
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ADMIN PANEL VIEW -->
+    <div id="admin-view" class="hidden min-h-screen bg-slate-950 flex">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col">
+            <div class="p-6 border-b border-slate-800">
+                <h2 class="text-white font-bold flex items-center gap-2">
+                    <span class="text-blue-500 text-xl">🛡</span> Admin Workspace
+                </h2>
+            </div>
+            <nav class="flex-1 py-4 space-y-1">
+                <button onclick="switchAdminTab('dashboard')" id="tab-dashboard" class="admin-sidebar-item active w-full text-left px-6 py-3 text-sm font-medium transition flex items-center gap-3">
+                    <span>📊</span> Dashboard
+                </button>
+                <button onclick="switchAdminTab('inquiries')" id="tab-inquiries" class="admin-sidebar-item w-full text-left px-6 py-3 text-sm font-medium transition flex items-center gap-3 text-slate-400 hover:text-white">
+                    <span>📨</span> Seller Inquiries
+                </button>
+                <button onclick="switchAdminTab('content')" id="tab-content" class="admin-sidebar-item w-full text-left px-6 py-3 text-sm font-medium transition flex items-center gap-3 text-slate-400 hover:text-white">
+                    <span>📝</span> Service Management
+                </button>
+            </nav>
+            <div class="p-6 border-t border-slate-800">
+                <button onclick="toggleAdminMode()" class="text-xs text-slate-500 hover:text-white flex items-center gap-2">
+                    <span>←</span> Exit Admin Panel
+                </button>
+            </div>
+        </aside>
+
+        <!-- Admin Content Dashboard -->
+        <main class="flex-1 overflow-y-auto p-8 text-slate-300">
+            <!-- Dashboard Tab -->
+            <div id="panel-dashboard" class="space-y-8">
+                <div class="flex justify-between items-start">
+                    <h1 class="text-2xl font-bold text-white">Business Performance</h1>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                        <label class="block text-xs text-slate-500 uppercase font-bold mb-2">Total Managed Accounts</label>
+                        <input type="number" id="adm-managed" class="bg-slate-800 w-full p-2 rounded text-white font-bold text-xl border border-slate-700" onchange="updateStat('managed', this.value)">
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                        <label class="block text-xs text-slate-500 uppercase font-bold mb-2">Monthly Revenue Estimate</label>
+                        <div class="text-2xl font-bold text-green-500">₹8.4M <span class="text-xs text-slate-500 font-normal">/ Month</span></div>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                        <label class="block text-xs text-slate-500 uppercase font-bold mb-2">Policy Compliance</label>
+                        <div class="text-2xl font-bold text-blue-400">100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inquiries Tab -->
+            <div id="panel-inquiries" class="hidden space-y-6">
+                <h1 class="text-2xl font-bold text-white">Seller Inquiry Pipeline</h1>
+                <div class="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-950 text-slate-500 text-xs uppercase font-bold">
+                            <tr>
+                                <th class="px-6 py-4">Brand Name</th>
+                                <th class="px-6 py-4">Phone</th>
+                                <th class="px-6 py-4">Channel</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-leads-list" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Content/Services Management Tab -->
+            <div id="panel-content" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold text-white">Service Management</h1>
+                    <button onclick="addNewService()" class="bg-blue-600 text-white px-4 py-2 rounded text-sm font-bold">Add New Service</button>
+                </div>
+                <div id="adm-services-edit" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Service edit forms are rendered here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- REPLY MODAL (AI-POWERED ✨) -->
+    <div id="reply-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 modal-overlay">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden fade-in">
+            <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                <h3 class="text-white font-bold text-lg">Reply to <span id="reply-brand-name" class="text-blue-400">Seller</span></h3>
+                <button onclick="closeReplyModal()" class="text-slate-500 hover:text-white">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <label class="block text-xs text-slate-500 uppercase font-bold">Your Message</label>
+                    <button onclick="generateAiReply()" id="ai-reply-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-md text-[10px] font-bold transition sparkle-btn">✨ AI Auto-Draft</button>
+                </div>
+                <textarea id="reply-text" rows="5" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white text-sm focus:outline-none focus:border-blue-500" placeholder="Type or generate a professional response..."></textarea>
+                <div class="flex gap-2">
+                    <button onclick="sendReply()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition">Send Response</button>
+                    <button onclick="closeReplyModal()" class="px-6 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 rounded-xl transition">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 py-12 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">A TO Z Consultancy</h3>
+                <p class="mb-6">Empowering sellers across India's largest e-commerce platforms.</p>
+                <div class="text-sm space-y-2">
+                    <p>📞 +1 (555) 000-0000</p>
+                    <p>✉️ support@demo-atoz.com</p>
+                </div>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <form onsubmit="handleLeadSubmit(event)">
+                    <div class="space-y-4">
+                        <input type="text" id="frm-name" placeholder="Business Name" required class="w-full bg-slate-950 p-3 rounded-lg border border-slate-700 focus:outline-none focus:border-blue-500">
+                        <input type="tel" id="frm-phone" placeholder="Phone Number" required class="w-full bg-slate-950 p-3 rounded-lg border border-slate-700 focus:outline-none focus:border-blue-500">
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold">Request Free Analysis</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- GEMINI API HELPERS ---
+        const apiKey = "";
+        
+        async function fetchGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API request failed');
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (err) {
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                }
+            }
+            throw new Error('Failed after retries');
+        }
+
+        async function generateAiStrategy() {
+            const category = document.getElementById('ai-category').value;
+            if (!category) return;
+            
+            const btn = document.getElementById('ai-strategy-btn');
+            const resultDiv = document.getElementById('ai-strategy-result');
+            
+            btn.disabled = true;
+            btn.innerText = "Analyzing... ⏳";
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerText = "Consulting AI Experts...";
+
+            try {
+                const prompt = `Provide a 3-step e-commerce strategy for a seller in the "${category}" category for Amazon and Flipkart in India. Keep it professional, concise, and bulleted.`;
+                const strategy = await fetchGemini(prompt, "You are a professional e-commerce consultant for A TO Z E-COMMERCE agency.");
+                resultDiv.innerText = strategy;
+            } catch (err) {
+                resultDiv.innerText = "AI is currently busy. Please try again later.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Generate ✨";
+            }
+        }
+
+        async function generateAiReply() {
+            if (!activeLeadId) return;
+            const lead = inquiries.find(l => l.id === activeLeadId);
+            const btn = document.getElementById('ai-reply-btn');
+            const textArea = document.getElementById('reply-text');
+            
+            btn.disabled = true;
+            btn.innerText = "Drafting... ⏳";
+
+            try {
+                const prompt = `Write a professional response to a seller named "${lead.name}" who asked about selling on ${lead.channel}. Mention A TO Z E-COMMERCE's Gold Partnership.`;
+                const reply = await fetchGemini(prompt, "You are Amit Nayak, lead consultant at A TO Z E-COMMERCE.");
+                textArea.value = reply;
+            } catch (err) {
+                alert("AI drafting failed. Please type manually.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "✨ AI Auto-Draft";
+            }
+        }
+
+        // --- APPLICATION GLOBAL STATE ---
+        let isAdmin = false;
+        let activeLeadId = null;
+        let statsData = { sellers: 2000, managed: 1000, monthly: 40 };
+        let inquiries = [
+            { id: 101, name: "Velvet Home", phone: "+91 98XXX-XXXXX", channel: "Amazon", status: "New" },
+            { id: 102, name: "EcoTrend Kids", phone: "+91 87XXX-XXXXX", channel: "Flipkart", status: "Replied" },
+            { id: 103, name: "KitchenPro", phone: "+91 76XXX-XXXXX", channel: "Meesho", status: "New" }
+        ];
+        let servicesData = [
+            { id: 1, title: 'Seller Registration', cat: 'ops', icon: '📝', desc: 'Platform onboarding & documentation.' },
+            { id: 2, title: 'Product SEO Listing', cat: 'ops', icon: '📦', desc: 'Keyword-optimized cataloging.' },
+            { id: 3, title: 'Ads & Growth', cat: 'growth', icon: '📈', desc: 'PPC & performance advertising.' },
+            { id: 4, title: 'Health & Policy', cat: 'ops', icon: '❤️', desc: 'Compliance & account safety.' },
+            { id: 5, title: 'FBA & Logistics', cat: 'ops', icon: '🚚', desc: 'Inventory & shipping strategy.' },
+            { id: 6, title: 'Expert Coaching', cat: 'growth', icon: '🎓', desc: 'Mentorship for brand scaling.' }
+        ];
+
+        // --- NAVIGATION LOGIC ---
+        function toggleAdminMode() {
+            isAdmin = !isAdmin;
+            document.getElementById('public-view').classList.toggle('hidden', isAdmin);
+            document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
+            document.getElementById('main-nav').classList.toggle('hidden', isAdmin);
+            document.getElementById('contact').classList.toggle('hidden', isAdmin);
+            
+            if (isAdmin) {
+                syncAdminInputs();
+                switchAdminTab('dashboard');
+            } else {
+                startCounters();
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            ['dashboard', 'inquiries', 'content'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).classList.remove('active');
+            });
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            
+            if(tabName === 'inquiries') renderInquiries();
+            if(tabName === 'content') renderAdminServices();
+        }
+
+        // --- ADMIN PANEL CONTENT MANAGEMENT (FIXED) ---
+        function renderAdminServices() {
+            const container = document.getElementById('adm-services-edit');
+            if (!container) return;
+
+            container.innerHTML = servicesData.map(s => `
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl">${s.icon}</span>
+                        <button onclick="removeService(${s.id})" class="text-red-500 text-xs font-bold uppercase">Remove</button>
+                    </div>
+                    <label class="block text-[10px] text-slate-500 uppercase font-bold">Service Title</label>
+                    <input class="bg-slate-800 w-full p-2 rounded text-sm text-white focus:outline-none focus:border-blue-500" 
+                           value="${s.title}" onchange="updateServiceData(${s.id}, 'title', this.value)">
+                    <label class="block text-[10px] text-slate-500 uppercase font-bold">Description</label>
+                    <textarea class="bg-slate-800 w-full p-2 rounded text-xs text-slate-400 h-16 focus:outline-none focus:border-blue-500" 
+                              onchange="updateServiceData(${s.id}, 'desc', this.value)">${s.desc}</textarea>
+                </div>
+            `).join('');
+        }
+
+        function updateServiceData(id, key, val) {
+            const s = servicesData.find(x => x.id === id);
+            if(s) {
+                s[key] = val;
+                renderPublicServices(); // Update the public site immediately (preview logic)
+            }
+        }
+
+        function addNewService() {
+            const n = { id: Date.now(), title: 'New Service', cat: 'ops', icon: '⭐', desc: 'Add service description here.' };
+            servicesData.push(n);
+            renderAdminServices();
+            renderPublicServices();
+        }
+
+        function removeService(id) {
+            servicesData = servicesData.filter(x => x.id !== id);
+            renderAdminServices();
+            renderPublicServices();
+        }
+
+        // --- INQUIRY & REPLY LOGIC ---
+        function openReplyModal(id) {
+            activeLeadId = id;
+            const lead = inquiries.find(l => l.id === id);
+            document.getElementById('reply-brand-name').innerText = lead.name;
+            document.getElementById('reply-modal').classList.remove('hidden');
+        }
+
+        function closeReplyModal() {
+            document.getElementById('reply-modal').classList.add('hidden');
+            document.getElementById('reply-text').value = '';
+            activeLeadId = null;
+        }
+
+        function sendReply() {
+            const lead = inquiries.find(l => l.id === activeLeadId);
+            lead.status = 'Replied';
+            renderInquiries();
+            closeReplyModal();
+            alert("Reply sent successfully.");
+        }
+
+        function renderInquiries() {
+            const list = document.getElementById('adm-leads-list');
+            if (!list) return;
+
+            list.innerHTML = inquiries.map(q => `
+                <tr class="hover:bg-slate-900/50 transition">
+                    <td class="px-6 py-4 font-bold text-white">${q.name}</td>
+                    <td class="px-6 py-4 text-slate-400">${q.phone}</td>
+                    <td class="px-6 py-4 text-xs">${q.channel}</td>
+                    <td class="px-6 py-4 text-xs ${q.status === 'New' ? 'text-blue-400' : 'text-slate-500'} font-bold">${q.status}</td>
+                    <td class="px-6 py-4 flex gap-3">
+                        <button onclick="openReplyModal(${q.id})" class="text-blue-500 font-bold text-xs uppercase hover:underline">Reply</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- DASHBOARD HELPERS ---
+        function updateStat(key, value) {
+            statsData[key] = parseInt(value);
+            const pubEl = document.getElementById(`stat-${key}`);
+            if(pubEl) pubEl.setAttribute('data-target', value);
+        }
+
+        function syncAdminInputs() {
+            const el = document.getElementById('adm-managed');
+            if (el) el.value = statsData.managed;
+        }
+
+        function renderPublicServices(filter = 'all') {
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
+
+            const filtered = filter === 'all' ? servicesData : servicesData.filter(s => s.cat === filter);
+            grid.innerHTML = filtered.map(s => `
+                <div class="glass-panel p-6 rounded-xl border border-slate-100 fade-in">
+                    <div class="text-3xl mb-4 bg-slate-50 inline-block p-3 rounded-xl">${s.icon}</div>
+                    <h3 class="text-xl font-bold text-slate-900">${s.title}</h3>
+                    <p class="text-slate-500 text-sm mt-3">${s.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterServices(cat) {
+            ['all', 'growth', 'ops'].forEach(c => {
+                const btn = document.getElementById(`btn-${c}`);
+                if (btn) btn.className = (c === cat ? 'active-tab px-6 py-2 rounded-full font-medium text-sm' : 'inactive-tab px-6 py-2 rounded-full font-medium text-sm');
+            });
+            renderPublicServices(cat);
+        }
+
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let cur = 0;
+                const inc = target / 40;
+                const update = () => {
+                    cur += inc;
+                    if(cur < target) {
+                        counter.innerText = Math.ceil(cur) + (target > 100 ? '+' : '');
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target + (target > 100 ? '+' : '');
+                    }
+                };
+                update();
+            });
+        }
+
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('frm-name').value;
+            const phone = document.getElementById('frm-phone').value;
+            inquiries.unshift({ id: Date.now(), name, phone, channel: "Web Form", status: "New" });
+            alert(`Shukriya ${name}! Admin aapka lead review karenge.`);
+            e.target.reset();
+        }
+
+        function scrollToContact() { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+
+        // --- APP INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPublicServices();
+            
+            // Render basic achievements
+            document.getElementById('achievement-list').innerHTML = [
+                { icon: '🏆', title: 'Gold Partner 2025', text: 'Amazon compliance excellence.' },
+                { icon: '📊', title: 'Top Sales Winner', text: 'Amazon Sambhav 2025 winner.' }
+            ].map(a => `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-4">
+                    <div class="text-2xl">${a.icon}</div>
+                    <div><h4 class="font-bold text-sm text-slate-900">${a.title}</h4><p class="text-xs text-slate-500">${a.text}</p></div>
+                </div>
+            `).join('');
+
+            // Chart configuration
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Managed Sales Projection',
+                        data: [1.2, 2.8, 4.5, 5.9, 7.1, 8.4],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { display: false }, x: { grid: { display: false } } }
+                }
+            });
+            
+            // Observer for stat counters
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) { startCounters(); observer.disconnect(); }
+            }, { threshold: 0.5 });
+            observer.observe(document.getElementById('impact'));
+        });
+    </script>
+</body>
+</html>
